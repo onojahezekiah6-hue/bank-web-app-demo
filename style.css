@@ -1,0 +1,144 @@
+:root {
+  /* --brown: #2b160f; */
+  --gold: #d8bd83;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+}
+
+/* Full-screen cover */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: black;
+  color: red;
+  letter-spacing: 8px;
+  transition: opacity .7s, visibility .7s;  /* the fade */
+}
+
+/* Added by JavaScript to fade it out */
+.loader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* The circled "Z" */
+.loader-mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid red;
+  border-radius: 50%;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  letter-spacing: 0;
+  animation: pulse 1.2s infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    transform: scale(1.12);
+    box-shadow: 0 0 22px rgb(255, 15, 15);
+  }
+}
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;       /* stops blur edges from showing */
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url("ZEKI\ Bank\ Red\ Neon\ Night.png") center/cover no-repeat;
+  filter: blur(9px);
+  transform: scale(1.1);  /* hides the faded edges caused by blur */
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;             /* keeps text above the blurred background */
+  color: white;
+  text-align: center;
+  padding-top: 30vh;
+}
+.login {
+  margin-top: -20vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: rgba(255, 0, 0, 0.3);
+  border: 1px solid white;
+  width: 350px;
+  transition:  1s ease;
+  border-radius: 8px;
+}
+.forgot-password {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  color: white;
+  margin-bottom: 30px;
+  text-decoration: underline;
+}
+.input{
+  width: 80%;
+  height: 40px;
+  margin-top: 40px;
+  border: 0;
+  border-radius: 8px;
+}
+.login-btn {
+  width: 50%;
+  height: 40px;
+  margin-top: 30px;
+  background-color: red;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: 0.3s ease;
+}
+.login-btn:hover {
+  background-color: black;
+  color: red;
+  border: 1px solid white;
+}
+#signup-heading{
+  display: none;
+}
+#set-password {
+  display: none;
+}
+#confirm-password {
+  display: none;
+}
+#signup-btn{
+  display: none;
+}
+#signup-link{
+  display: block;
+  cursor: pointer;
+}
+#login-link{
+  display: none;
+  cursor: pointer;
+}
+h2{
+  font-family: "Cormorant Garamond", serif;
+}

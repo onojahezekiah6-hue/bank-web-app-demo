@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZEKI | Dashboard</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: #120000 url('ZEKI Bank Red Neon Night.png') center / cover fixed no-repeat;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+
+/* Full-screen cover */
+.loader {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: black;
+    color: red;
+    letter-spacing: 8px;
+    transition: opacity .7s, visibility .7s;
+}
+.loader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+.loader-mark {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid red;
+    border-radius: 50%;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 28px;
+    letter-spacing: 0;
+    animation: pulse 1.2s infinite alternate;
+}
+@keyframes pulse {
+    to {
+        transform: scale(1.12);
+        box-shadow: 0 0 22px rgb(255, 15, 15);
+    }
+}
+
+h3 {
+    text-align: center;
+    margin: 30px 20px;
+    font-size: clamp(1.3rem, 4vw, 2rem);
+}
+.balance-widget {
+    background-color: rgba(255, 0, 0, 0.3);
+    min-height: 100px;
+    margin: 0 20px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid white;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.balance-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+.balance-label,
+.balance-amount {
+    margin: 0;
+}
+.balance-amount {
+    font-size: clamp(1.4rem, 5vw, 30px);
+    font-weight: bold;
+}
+.balance-box a {
+    cursor: pointer;
+    text-decoration: underline;
+}
+.other-balance-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.transactions-label {
+    margin: 0;
+    font-size: 1.1rem;
+}
+button {
+    padding: 8px 16px;
+    border: 1px solid white;
+    border-radius: 4px;
+    background: red;
+    color: white;
+    cursor: pointer;
+}
+.sub-widgets {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+.widget-box {
+    background-color: rgba(255, 0, 0, 0.2);
+    min-height: 52vh;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid white;
+}
+.savings-widget {
+    background-color: rgba(255, 0, 0, 0.3);
+    min-height: 100px;
+    padding: 15px;
+    border-radius: 8px;
+}
+.tf-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 10px;
+    border-radius: 4px;
+    border: 0;
+    margin-bottom: 20px;
+}
+.bottom-widgets {
+    margin: 0 20px 20px;
+    padding: 20px;
+    min-height: 10vh;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-radius: 8px;
+    background-color: rgba(255, 0, 0, 0.2);
+    border: 1px solid white;
+}
+.bottom-widgets a {
+    color: white;
+}
+
+/* Tablets */
+@media (max-width: 1000px) {
+    .sub-widgets { grid-template-columns: repeat(2, 1fr); }
+    .widget-box { min-height: 260px; }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+    .sub-widgets {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 12px;
+    }
+    .widget-box { min-height: 160px; }
+    .balance-widget { margin: 0 12px; padding: 15px; }
+    .other-balance-content { width: 100%; justify-content: space-between; }
+    .bottom-widgets { margin: 0 12px 12px; }
+}
+</style>
+</head>
+<body>
+    <div class="loader" id="loader">
+        <span class="loader-mark">Z</span>
+        <span>ZEKI</span>
+    </div>
+
+    <h3 id="welcome-message"><span id="user"></span>, Welcome to Your <span style="color: red;">ZEKI</span> Dashboard</h3>
+
+    <div class="balance-widget">
+        <div class="balance-box">
+            <h6 class="balance-label">Account Balance:</h6>
+            <h1 class="balance-amount" id="balance-amount">₦<span id="balance-digits"></span></h1>
+            <a id="hide-button" onclick="hide()">Hide</a>
+            <a id="show-button" onclick="show()" style="display: none;">Show</a>
+        </div>
+        <div class="other-balance-content">
+            <h4 class="transactions-label" id="transactions-label">Transactions History</h4>
+            <button onclick="logout()">Log Out</button>
+        </div>
+    </div>
+
+    <div class="sub-widgets">
+        <div class="widget-box">
+            <h4>Transfer Funds</h4>
+            <input type="number" id="tf-amount" placeholder="Enter Amount" class="tf-input">
+            <input type="text" id="Recipient-account" class="tf-input" placeholder="Recipient's Account Number">
+        </div>
+        <div class="widget-box">
+            <h4>Savings Box</h4>
+            <div class="savings-widget">
+                <div class="balance-box">
+                    <h6 class="balance-label">Savings Balance:</h6>
+                    <h1 class="balance-amount">₦<span id="savings-balance">1,000,000</span></h1>
+                </div>
+            </div>
+        </div>
+        <div class="widget-box">
+            <h4>Bills and Subscriptions</h4>
+        </div>
+        <div class="widget-box">
+            <h4>Loans</h4>
+        </div>
+    </div>
+
+    <div class="bottom-widgets">
+        <a href="index.html">index</a>
+        items would be displayed
+    </div>
+
+    <script src="bank engine.js"></script>
+</body>
+</html>

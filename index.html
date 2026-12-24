@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZEKI | Online Banking Systems</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <span class="loader-mark">Z</span>
+  <span>ZEKI</span>
+</div>
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="login">
+      <h2 id="login-heading">Login to Your ZEKI Account</h2>
+      <h2 id="signup-heading">Create a ZEKI Account</h2>
+      <input class="input" type="text" placeholder="Username" id="username">
+      <input class="input" type="password" placeholder="Password" id="password">
+      <input class="input" type="password" placeholder="Set Your Password" id="set-password">
+      <input class="input" type="password" placeholder="Confirm Your Password" id="confirm-password">
+      <p id="wrong-password"></p>
+      <a href="#" class="forgot-password" id="forgot-password">Forgot Password?</a>
+      <button class="login-btn" id="login-btn" onclick="verifyLogin()">Login</button>
+      <button class="login-btn" id="signup-btn">Sign Up</button>
+      <a onclick="signopts()" class="forgot-password" id="signup-link">Don't have an account? Sign up</a>
+      <a onclick="logopts()" class="forgot-password" id="login-link">Do you have an account? Log in</a>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
